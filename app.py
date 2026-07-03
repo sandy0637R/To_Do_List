@@ -7,13 +7,13 @@ app = Flask(__name__)
 DATABASE = "todo.db"
 
 
-# Create Database
+# Create Database and Table
 def init_db():
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS tasks(
+        CREATE TABLE IF NOT EXISTS tasks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL
         )
@@ -23,15 +23,17 @@ def init_db():
     conn.close()
 
 
+# Initialize database when the application starts
+init_db()
+
+
 # Home Page
 @app.route("/")
 def home():
-
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM tasks")
-
     tasks = cursor.fetchall()
 
     conn.close()
@@ -42,14 +44,13 @@ def home():
 # Add Task
 @app.route("/add", methods=["POST"])
 def add():
-
     task = request.form["task"]
 
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
-        "INSERT INTO tasks(title) VALUES(?)",
+        "INSERT INTO tasks (title) VALUES (?)",
         (task,)
     )
 
@@ -62,7 +63,6 @@ def add():
 # Delete Task
 @app.route("/delete/<int:id>")
 def delete(id):
-
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
@@ -80,12 +80,10 @@ def delete(id):
 # Update Task
 @app.route("/update/<int:id>", methods=["GET", "POST"])
 def update(id):
-
     conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     if request.method == "POST":
-
         title = request.form["task"]
 
         cursor.execute(
@@ -109,14 +107,13 @@ def update(id):
 
     return render_template("update.html", task=task)
 
+
+# Test Route
 @app.route("/test")
 def test():
     return "Deployment is working!"
 
 
 if __name__ == "__main__":
-    init_db()
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
-    
-    
+    app.run(host="0.0.0.0", port=port, debug=False)
