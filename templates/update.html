@@ -1,43 +1,37 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Update Task</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
 
-</head>
+  <body>
+    <div class="container">
+      <h1>✏️ Update Task</h1>
 
-<body>
-
-<div class="container">
-
-    <h1>Update Task</h1>
-
-    <form method="POST">
-
+      <form method="POST">
         <input
-            type="text"
-            name="task"
-            value="{{ task[1] }}"
-            required>
+          type="text"
+          name="task"
+          value="{{ task[1] }}"
+          placeholder="Update your task..."
+          required
+        />
 
-        <button>
+        <button type="submit">Update Task</button>
+      </form>
 
-            Update
-
-        </button>
-
-    </form>
-
-    <br>
-
-    <a href="/">Back</a>
-
-</div>
-
-</body>
-
+      <div class="back-btn">
+        <a href="/"> ⬅ Back to Todo List </a>
+      </div>
+    </div>
+  </body>
 </html>

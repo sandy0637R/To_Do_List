@@ -1,67 +1,64 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Flask Todo App</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
 
-</head>
+  <body>
+    <div class="container">
+      <h1>📝 Flask Todo List</h1>
 
-<body>
-
-<div class="container">
-
-    <h1>Flask Todo List</h1>
-
-    <form action="/add" method="POST">
-
+      <form action="/add" method="POST">
         <input
-            type="text"
-            name="task"
-            placeholder="Enter Task"
-            required>
+          type="text"
+          name="task"
+          placeholder="Enter a new task..."
+          required
+        />
 
-        <button>Add Task</button>
+        <button type="submit">Add Task</button>
+      </form>
 
-    </form>
+      <hr />
 
-    <hr>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
 
-    <table>
+          <tbody>
+            {% for task in tasks %}
 
-        {% for task in tasks %}
+            <tr>
+              <td>{{ task[1] }}</td>
 
-        <tr>
+              <td>
+                <a href="/update/{{ task[0] }}"> ✏️ Edit </a>
+              </td>
 
-            <td>{{ task[1] }}</td>
+              <td>
+                <a href="/delete/{{ task[0] }}"> 🗑 Delete </a>
+              </td>
+            </tr>
 
-            <td>
-
-                <a href="/update/{{ task[0] }}">
-                    Edit
-                </a>
-
-            </td>
-
-            <td>
-
-                <a href="/delete/{{ task[0] }}">
-                    Delete
-                </a>
-
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-</div>
-
-</body>
-
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
 </html>
